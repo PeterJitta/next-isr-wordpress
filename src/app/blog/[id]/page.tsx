@@ -3,6 +3,8 @@ interface Post {
   title: string
   content: string
 }
+
+export const revalidate = 60
  
 export async function generateStaticParams() {
   const posts: Post[] = await fetch('https://solar.datayolk.net/wp-json/wp/v2/posts').then((res) =>
